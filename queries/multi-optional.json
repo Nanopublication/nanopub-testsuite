@@ -1,0 +1,59 @@
+{
+  "description": "An optional placeholder for several values loses its VALUES block when it has no value, so that the variable is free.",
+  "sparql": "select ?s where { values ?__tag_multi {} values ?__type_multi_iri {} values ?__note_multi_val {} ?s ?p ?__tag_multi ; a ?__type_multi_iri ; ?q ?__note_multi_val }",
+  "placeholders": [
+    {
+      "name": "__note_multi_val",
+      "param": "note",
+      "optional": true,
+      "multi": true,
+      "iri": false
+    },
+    {
+      "name": "__tag_multi",
+      "param": "tag",
+      "optional": true,
+      "multi": true,
+      "iri": false
+    },
+    {
+      "name": "__type_multi_iri",
+      "param": "type",
+      "optional": true,
+      "multi": true,
+      "iri": true
+    }
+  ],
+  "expansions": [
+    {
+      "description": "Without values, all three blocks go.",
+      "params": {},
+      "expanded": "select ?s where { ?s ?p ?__tag_multi ; a ?__type_multi_iri ; ?q ?__note_multi_val }"
+    },
+    {
+      "description": "A block with values stays, and the others go.",
+      "params": {
+        "type": [
+          "https://example.org/Pot",
+          "https://example.org/Cup"
+        ]
+      },
+      "expanded": "select ?s where { values ?__type_multi_iri { <https://example.org/Pot> <https://example.org/Cup> } ?s ?p ?__tag_multi ; a ?__type_multi_iri ; ?q ?__note_multi_val }"
+    },
+    {
+      "description": "All three can be given.",
+      "params": {
+        "tag": [
+          "red"
+        ],
+        "type": [
+          "https://example.org/Pot"
+        ],
+        "note": [
+          "first"
+        ]
+      },
+      "expanded": "select ?s where { values ?__tag_multi { \"red\" } values ?__type_multi_iri { <https://example.org/Pot> } values ?__note_multi_val { \"first\" } ?s ?p ?__tag_multi ; a ?__type_multi_iri ; ?q ?__note_multi_val }"
+    }
+  ]
+}

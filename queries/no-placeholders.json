@@ -1,0 +1,24 @@
+{
+  "description": "A variable that does not start with an underscore is no placeholder, whatever it ends in.",
+  "sparql": "select ?s ?thing_iri ?tag_multi where { ?s ?thing_iri ?tag_multi }",
+  "placeholders": [],
+  "expansions": [
+    {
+      "description": "The query stays as it is.",
+      "params": {},
+      "expanded": "select ?s ?thing_iri ?tag_multi where { ?s ?thing_iri ?tag_multi }"
+    },
+    {
+      "description": "Values that are given change nothing.",
+      "params": {
+        "thing": [
+          "https://example.org/thing"
+        ],
+        "tag": [
+          "red"
+        ]
+      },
+      "expanded": "select ?s ?thing_iri ?tag_multi where { ?s ?thing_iri ?tag_multi }"
+    }
+  ]
+}

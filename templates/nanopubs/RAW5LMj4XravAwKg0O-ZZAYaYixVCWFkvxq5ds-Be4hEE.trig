@@ -1,0 +1,96 @@
+@prefix this: <https://w3id.org/np/RAW5LMj4XravAwKg0O-ZZAYaYixVCWFkvxq5ds-Be4hEE> .
+@prefix sub: <https://w3id.org/np/RAW5LMj4XravAwKg0O-ZZAYaYixVCWFkvxq5ds-Be4hEE/> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix nt: <https://w3id.org/np/o/ntemplate/> .
+@prefix orcid: <https://orcid.org/> .
+@prefix ex: <http://example.org/> .
+
+sub:Head {
+  this: a np:Nanopublication;
+    np:hasAssertion sub:assertion;
+    np:hasProvenance sub:provenance;
+    np:hasPublicationInfo sub:pubinfo .
+}
+
+sub:assertion {
+  ex:Draft rdfs:label "draft" .
+  
+  ex:Final rdfs:label "final" .
+  
+  ex:count rdfs:label "has the count" .
+  
+  ex:status rdfs:label "has the status" .
+  
+  rdfs:comment rdfs:label "has the comment" .
+  
+  rdfs:label rdfs:label "has the name" .
+  
+  rdfs:seeAlso rdfs:label "is described at" .
+  
+  sub:assertion a nt:AssertionTemplate;
+    dct:description "A template of the nanopublication test suite. It is not published, and it is made to have one statement for each kind of constraint that the cases of the test suite break.";
+    rdfs:label "Describing a thing";
+    nt:hasStatement sub:st1, sub:st2, sub:st3, sub:st4, sub:st5;
+    nt:hasTargetNanopubType ex:Thing .
+  
+  sub:comment a nt:LongLiteralPlaceholder;
+    rdfs:label "comment on the thing" .
+  
+  sub:count a nt:LiteralPlaceholder;
+    rdfs:label "how many of the thing there are";
+    nt:hasDatatype xsd:integer .
+  
+  sub:link a nt:UriPlaceholder;
+    rdfs:label "page about the thing" .
+  
+  sub:name a nt:LiteralPlaceholder;
+    rdfs:label "name of the thing, starting with a capital letter";
+    nt:hasRegex "[A-Z].*" .
+  
+  sub:st1 rdf:object sub:name;
+    rdf:predicate rdfs:label;
+    rdf:subject sub:thing .
+  
+  sub:st2 a nt:OptionalStatement;
+    rdf:object sub:comment;
+    rdf:predicate rdfs:comment;
+    rdf:subject sub:thing .
+  
+  sub:st3 a nt:OptionalStatement;
+    rdf:object sub:count;
+    rdf:predicate ex:count;
+    rdf:subject sub:thing .
+  
+  sub:st4 a nt:OptionalStatement;
+    rdf:object sub:status;
+    rdf:predicate ex:status;
+    rdf:subject sub:thing .
+  
+  sub:st5 a nt:OptionalStatement, nt:RepeatableStatement;
+    rdf:object sub:link;
+    rdf:predicate rdfs:seeAlso;
+    rdf:subject sub:thing .
+  
+  sub:status a nt:RestrictedChoicePlaceholder;
+    rdfs:label "status of the description";
+    nt:possibleValue ex:Draft, ex:Final .
+  
+  sub:thing a nt:UriPlaceholder;
+    rdfs:label "the thing" .
+}
+
+sub:provenance {
+  sub:assertion prov:wasAttributedTo orcid:0000-0000-0000-0000 .
+}
+
+sub:pubinfo {
+  this: dct:created "2026-12-21T12:00:00Z"^^xsd:dateTime;
+    dct:creator orcid:0000-0000-0000-0000;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/>;
+    rdfs:label "Template: Describing a thing" .
+}

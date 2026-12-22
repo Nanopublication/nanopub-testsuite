@@ -1,0 +1,41 @@
+{
+  "description": "A placeholder that ends in _multi_iri takes any number of IRIs.",
+  "sparql": "select ?s where { values ?_type_multi_iri {} ?s a ?_type_multi_iri }",
+  "placeholders": [
+    {
+      "name": "_type_multi_iri",
+      "param": "type",
+      "optional": false,
+      "multi": true,
+      "iri": true
+    }
+  ],
+  "expansions": [
+    {
+      "description": "One value.",
+      "params": {
+        "type": [
+          "https://example.org/Pot"
+        ]
+      },
+      "expanded": "select ?s where { values ?_type_multi_iri { <https://example.org/Pot> } ?s a ?_type_multi_iri }"
+    },
+    {
+      "description": "Several values, in the order given.",
+      "params": {
+        "type": [
+          "https://example.org/Pot",
+          "https://example.org/Cup"
+        ]
+      },
+      "expanded": "select ?s where { values ?_type_multi_iri { <https://example.org/Pot> <https://example.org/Cup> } ?s a ?_type_multi_iri }"
+    },
+    {
+      "description": "A placeholder that is not optional needs at least one value.",
+      "params": {},
+      "missing": [
+        "type"
+      ]
+    }
+  ]
+}

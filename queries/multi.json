@@ -1,0 +1,61 @@
+{
+  "description": "A placeholder that ends in _multi takes any number of literals, which are written into its empty VALUES block.",
+  "sparql": "select ?s where { values ?_tag_multi {} ?s ?p ?_tag_multi }",
+  "placeholders": [
+    {
+      "name": "_tag_multi",
+      "param": "tag",
+      "optional": false,
+      "multi": true,
+      "iri": false
+    }
+  ],
+  "expansions": [
+    {
+      "description": "One value.",
+      "params": {
+        "tag": [
+          "red"
+        ]
+      },
+      "expanded": "select ?s where { values ?_tag_multi { \"red\" } ?s ?p ?_tag_multi }"
+    },
+    {
+      "description": "Several values, in the order given.",
+      "params": {
+        "tag": [
+          "red",
+          "green",
+          "blue"
+        ]
+      },
+      "expanded": "select ?s where { values ?_tag_multi { \"red\" \"green\" \"blue\" } ?s ?p ?_tag_multi }"
+    },
+    {
+      "description": "The values are escaped like any literal.",
+      "params": {
+        "tag": [
+          "say \"hi\"",
+          "US$5"
+        ]
+      },
+      "expanded": "select ?s where { values ?_tag_multi { \"say \\\"hi\\\"\" \"US$5\" } ?s ?p ?_tag_multi }"
+    },
+    {
+      "description": "A placeholder that is not optional needs at least one value.",
+      "params": {},
+      "missing": [
+        "tag"
+      ]
+    },
+    {
+      "description": "An empty list of values is no value.",
+      "params": {
+        "tag": []
+      },
+      "missing": [
+        "tag"
+      ]
+    }
+  ]
+}

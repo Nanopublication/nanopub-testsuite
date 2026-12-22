@@ -1,0 +1,45 @@
+{
+  "description": "A placeholder whose name starts with the name of another one is a placeholder of its own.",
+  "sparql": "select ?s where { ?s ?p ?_user . ?s ?q ?_username }",
+  "placeholders": [
+    {
+      "name": "_user",
+      "param": "user",
+      "optional": false,
+      "multi": false,
+      "iri": false
+    },
+    {
+      "name": "_username",
+      "param": "username",
+      "optional": false,
+      "multi": false,
+      "iri": false
+    }
+  ],
+  "expansions": [
+    {
+      "description": "Each gets its own value.",
+      "params": {
+        "user": [
+          "u1"
+        ],
+        "username": [
+          "Ann"
+        ]
+      },
+      "expanded": "select ?s where { ?s ?p \"u1\" . ?s ?q \"Ann\" }"
+    },
+    {
+      "description": "The value of one is not the value of the other.",
+      "params": {
+        "user": [
+          "u1"
+        ]
+      },
+      "missing": [
+        "username"
+      ]
+    }
+  ]
+}

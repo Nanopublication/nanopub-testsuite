@@ -1,0 +1,38 @@
+{
+  "description": "Two placeholders with the same parameter name get the same value, each written in its own way.",
+  "sparql": "select ?s where { ?s ?_x_iri ?_x }",
+  "placeholders": [
+    {
+      "name": "_x",
+      "param": "x",
+      "optional": false,
+      "multi": false,
+      "iri": false
+    },
+    {
+      "name": "_x_iri",
+      "param": "x",
+      "optional": false,
+      "multi": false,
+      "iri": true
+    }
+  ],
+  "expansions": [
+    {
+      "description": "The one value is written as an IRI and as a literal.",
+      "params": {
+        "x": [
+          "https://example.org/x"
+        ]
+      },
+      "expanded": "select ?s where { ?s <https://example.org/x> \"https://example.org/x\" }"
+    },
+    {
+      "description": "Without the value, the one parameter is missing.",
+      "params": {},
+      "missing": [
+        "x"
+      ]
+    }
+  ]
+}

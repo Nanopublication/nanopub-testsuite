@@ -1,0 +1,32 @@
+{
+  "description": "A placeholder that ends in _multi_val takes any number of literals, like one that ends in _multi.",
+  "sparql": "select ?s where { values ?_note_multi_val {} ?s ?p ?_note_multi_val }",
+  "placeholders": [
+    {
+      "name": "_note_multi_val",
+      "param": "note",
+      "optional": false,
+      "multi": true,
+      "iri": false
+    }
+  ],
+  "expansions": [
+    {
+      "description": "The values are written as literals.",
+      "params": {
+        "note": [
+          "first",
+          "second"
+        ]
+      },
+      "expanded": "select ?s where { values ?_note_multi_val { \"first\" \"second\" } ?s ?p ?_note_multi_val }"
+    },
+    {
+      "description": "A placeholder that is not optional needs at least one value.",
+      "params": {},
+      "missing": [
+        "note"
+      ]
+    }
+  ]
+}

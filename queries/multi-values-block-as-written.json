@@ -1,0 +1,43 @@
+{
+  "description": "The VALUES block of a placeholder is found whatever the case of its keyword and the white space in it.",
+  "sparql": "SELECT ?s WHERE { VALUES ?_tag_multi { } VALUES ?__type_multi_iri {\n} ?s ?p ?_tag_multi ; a ?__type_multi_iri }",
+  "placeholders": [
+    {
+      "name": "__type_multi_iri",
+      "param": "type",
+      "optional": true,
+      "multi": true,
+      "iri": true
+    },
+    {
+      "name": "_tag_multi",
+      "param": "tag",
+      "optional": false,
+      "multi": true,
+      "iri": false
+    }
+  ],
+  "expansions": [
+    {
+      "description": "Both blocks are filled in, and the keyword stays as it is written.",
+      "params": {
+        "tag": [
+          "red"
+        ],
+        "type": [
+          "https://example.org/Pot"
+        ]
+      },
+      "expanded": "SELECT ?s WHERE { VALUES ?_tag_multi { \"red\" } VALUES ?__type_multi_iri { <https://example.org/Pot> } ?s ?p ?_tag_multi ; a ?__type_multi_iri }"
+    },
+    {
+      "description": "The block of the optional placeholder goes when it has no value.",
+      "params": {
+        "tag": [
+          "red"
+        ]
+      },
+      "expanded": "SELECT ?s WHERE { VALUES ?_tag_multi { \"red\" } ?s ?p ?_tag_multi ; a ?__type_multi_iri }"
+    }
+  ]
+}
