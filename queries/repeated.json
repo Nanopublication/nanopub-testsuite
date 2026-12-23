@@ -1,0 +1,24 @@
+{
+  "description": "A placeholder is filled in at each place where it stands.",
+  "sparql": "select ?o where { ?_thing_iri ?p ?o . ?o ?q ?_thing_iri }",
+  "placeholders": [
+    {
+      "name": "_thing_iri",
+      "param": "thing",
+      "optional": false,
+      "multi": false,
+      "iri": true
+    }
+  ],
+  "expansions": [
+    {
+      "description": "Both places get the value.",
+      "params": {
+        "thing": [
+          "https://example.org/thing"
+        ]
+      },
+      "expanded": "select ?o where { <https://example.org/thing> ?p ?o . ?o ?q <https://example.org/thing> }"
+    }
+  ]
+}

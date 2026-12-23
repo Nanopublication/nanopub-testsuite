@@ -1,0 +1,72 @@
+{
+  "description": "Only the placeholders that are not optional are missing when they have no value.",
+  "sparql": "select ?s where { ?s ?_b_iri ?_a . optional { ?s ?p ?__c } }",
+  "placeholders": [
+    {
+      "name": "__c",
+      "param": "c",
+      "optional": true,
+      "multi": false,
+      "iri": false
+    },
+    {
+      "name": "_a",
+      "param": "a",
+      "optional": false,
+      "multi": false,
+      "iri": false
+    },
+    {
+      "name": "_b_iri",
+      "param": "b",
+      "optional": false,
+      "multi": false,
+      "iri": true
+    }
+  ],
+  "expansions": [
+    {
+      "description": "All parameters that are needed and not given are missing.",
+      "params": {},
+      "missing": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "description": "A value for the optional one does not make up for the others.",
+      "params": {
+        "c": [
+          "x"
+        ]
+      },
+      "missing": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "description": "One of two is still missing.",
+      "params": {
+        "a": [
+          "x"
+        ]
+      },
+      "missing": [
+        "b"
+      ]
+    },
+    {
+      "description": "With the needed values, the query is expanded.",
+      "params": {
+        "a": [
+          "x"
+        ],
+        "b": [
+          "https://example.org/b"
+        ]
+      },
+      "expanded": "select ?s where { ?s <https://example.org/b> \"x\" . optional { ?s ?p ?__c } }"
+    }
+  ]
+}

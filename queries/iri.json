@@ -1,0 +1,31 @@
+{
+  "description": "A placeholder that ends in _iri stands for an IRI.",
+  "sparql": "select ?p ?o where { ?_thing_iri ?p ?o }",
+  "placeholders": [
+    {
+      "name": "_thing_iri",
+      "param": "thing",
+      "optional": false,
+      "multi": false,
+      "iri": true
+    }
+  ],
+  "expansions": [
+    {
+      "description": "The value is written as an IRI in angle brackets.",
+      "params": {
+        "thing": [
+          "https://example.org/thing"
+        ]
+      },
+      "expanded": "select ?p ?o where { <https://example.org/thing> ?p ?o }"
+    },
+    {
+      "description": "A placeholder that is not optional needs a value.",
+      "params": {},
+      "missing": [
+        "thing"
+      ]
+    }
+  ]
+}

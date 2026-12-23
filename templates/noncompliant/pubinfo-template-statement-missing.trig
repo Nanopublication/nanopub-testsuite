@@ -1,0 +1,41 @@
+@prefix this: <https://w3id.org/np/RA60Qi6Q9xE002ONDqWFw36bb7-nvoOdzZlhDEYZWdDO4> .
+@prefix sub: <https://w3id.org/np/RA60Qi6Q9xE002ONDqWFw36bb7-nvoOdzZlhDEYZWdDO4/> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix npx: <http://purl.org/nanopub/x/> .
+@prefix nt: <https://w3id.org/np/o/ntemplate/> .
+@prefix orcid: <https://orcid.org/> .
+@prefix ex: <http://example.org/> .
+
+sub:Head {
+  this: a np:Nanopublication;
+    np:hasAssertion sub:assertion;
+    np:hasProvenance sub:provenance;
+    np:hasPublicationInfo sub:pubinfo .
+}
+
+sub:assertion {
+  ex:teapot rdfs:label "Teapot" .
+}
+
+sub:provenance {
+  sub:assertion prov:wasAttributedTo orcid:0000-0000-0000-0000 .
+}
+
+sub:pubinfo {
+  orcid:0000-0000-0000-0000 foaf:name "Test User" .
+  
+  this: dct:created "2026-12-21T12:00:00Z"^^xsd:dateTime;
+    dct:creator orcid:0000-0000-0000-0000;
+    npx:hasNanopubType ex:Thing;
+    npx:wasCreatedAt <https://example.org/tool>;
+    rdfs:label "Teapot";
+    nt:wasCreatedFromProvenanceTemplate <https://w3id.org/np/RA7lSq6MuK_TIC6JMSHvLtee3lpLoZDOqLJCLXevnrPoU>;
+    nt:wasCreatedFromPubinfoTemplate <https://w3id.org/np/RAoTD7udB2KtUuOuAe74tJi1t3VzK0DyWS7rYVAq1GRvw>,
+      <https://w3id.org/np/RAukAcWHRDlkqxk7H2XNSegc1WnHI569INvNr-xdptDGI>;
+    nt:wasCreatedFromTemplate <https://w3id.org/np/RAW5LMj4XravAwKg0O-ZZAYaYixVCWFkvxq5ds-Be4hEE> .
+}

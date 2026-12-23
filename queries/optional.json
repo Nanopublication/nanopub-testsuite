@@ -1,0 +1,48 @@
+{
+  "description": "A placeholder that starts with two underscores is optional.",
+  "sparql": "select ?s where { ?s ?p ?__name . optional { ?s a ?__type_iri } }",
+  "placeholders": [
+    {
+      "name": "__name",
+      "param": "name",
+      "optional": true,
+      "multi": false,
+      "iri": false
+    },
+    {
+      "name": "__type_iri",
+      "param": "type",
+      "optional": true,
+      "multi": false,
+      "iri": true
+    }
+  ],
+  "expansions": [
+    {
+      "description": "Without values, the placeholders stay as the variables they are.",
+      "params": {},
+      "expanded": "select ?s where { ?s ?p ?__name . optional { ?s a ?__type_iri } }"
+    },
+    {
+      "description": "Each placeholder is filled in on its own.",
+      "params": {
+        "name": [
+          "Teapot"
+        ]
+      },
+      "expanded": "select ?s where { ?s ?p \"Teapot\" . optional { ?s a ?__type_iri } }"
+    },
+    {
+      "description": "Both can be given.",
+      "params": {
+        "name": [
+          "Teapot"
+        ],
+        "type": [
+          "https://example.org/Pot"
+        ]
+      },
+      "expanded": "select ?s where { ?s ?p \"Teapot\" . optional { ?s a <https://example.org/Pot> } }"
+    }
+  ]
+}

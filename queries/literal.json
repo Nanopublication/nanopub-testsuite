@@ -1,0 +1,87 @@
+{
+  "description": "A placeholder without a suffix stands for a literal.",
+  "sparql": "select ?s where { ?s ?p ?_label }",
+  "placeholders": [
+    {
+      "name": "_label",
+      "param": "label",
+      "optional": false,
+      "multi": false,
+      "iri": false
+    }
+  ],
+  "expansions": [
+    {
+      "description": "The value is written as a plain literal.",
+      "params": {
+        "label": [
+          "hello"
+        ]
+      },
+      "expanded": "select ?s where { ?s ?p \"hello\" }"
+    },
+    {
+      "description": "A value that looks like an IRI is still a literal.",
+      "params": {
+        "label": [
+          "https://example.org/thing"
+        ]
+      },
+      "expanded": "select ?s where { ?s ?p \"https://example.org/thing\" }"
+    },
+    {
+      "description": "A double quote in the value is escaped.",
+      "params": {
+        "label": [
+          "say \"hi\""
+        ]
+      },
+      "expanded": "select ?s where { ?s ?p \"say \\\"hi\\\"\" }"
+    },
+    {
+      "description": "A backslash in the value is escaped.",
+      "params": {
+        "label": [
+          "a\\b"
+        ]
+      },
+      "expanded": "select ?s where { ?s ?p \"a\\\\b\" }"
+    },
+    {
+      "description": "A line break in the value is escaped.",
+      "params": {
+        "label": [
+          "line 1\nline 2"
+        ]
+      },
+      "expanded": "select ?s where { ?s ?p \"line 1\\nline 2\" }"
+    },
+    {
+      "description": "A dollar sign in the value is kept as it is.",
+      "params": {
+        "label": [
+          "US$5 or $1"
+        ]
+      },
+      "expanded": "select ?s where { ?s ?p \"US$5 or $1\" }"
+    },
+    {
+      "description": "A placeholder that is not optional needs a value.",
+      "params": {},
+      "missing": [
+        "label"
+      ]
+    },
+    {
+      "description": "A value for a parameter that the query does not have is no value for the placeholder.",
+      "params": {
+        "name": [
+          "hello"
+        ]
+      },
+      "missing": [
+        "label"
+      ]
+    }
+  ]
+}

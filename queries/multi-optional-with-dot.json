@@ -1,0 +1,29 @@
+{
+  "description": "A full stop after a VALUES block goes with the block when the block is taken out.",
+  "sparql": "select ?s where { values ?__tag_multi {} . ?s ?p ?__tag_multi }",
+  "placeholders": [
+    {
+      "name": "__tag_multi",
+      "param": "tag",
+      "optional": true,
+      "multi": true,
+      "iri": false
+    }
+  ],
+  "expansions": [
+    {
+      "description": "Without a value, the block and its full stop go.",
+      "params": {},
+      "expanded": "select ?s where { ?s ?p ?__tag_multi }"
+    },
+    {
+      "description": "With a value, the full stop stays.",
+      "params": {
+        "tag": [
+          "red"
+        ]
+      },
+      "expanded": "select ?s where { values ?__tag_multi { \"red\" } . ?s ?p ?__tag_multi }"
+    }
+  ]
+}
