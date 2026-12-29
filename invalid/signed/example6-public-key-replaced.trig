@@ -1,0 +1,37 @@
+@prefix this: <https://w3id.org/np/RAF0QhRC60vg4-_KEvFk6jQrivF2bfuCuhtwzW3vNC_1s> .
+@prefix sub: <https://w3id.org/np/RAF0QhRC60vg4-_KEvFk6jQrivF2bfuCuhtwzW3vNC_1s/> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix nt: <https://w3id.org/np/o/ntemplate/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix orcid: <https://orcid.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix npx: <http://purl.org/nanopub/x/> .
+
+sub:Head {
+  this: a np:Nanopublication;
+    np:hasAssertion sub:assertion;
+    np:hasProvenance sub:provenance;
+    np:hasPublicationInfo sub:pubinfo .
+}
+
+sub:assertion {
+  orcid:0000-0002-1267-0234 foaf:knows orcid:0000-0003-4727-9435 .
+}
+
+sub:provenance {
+  sub:assertion prov:wasAttributedTo orcid:0000-0002-1267-0234 .
+}
+
+sub:pubinfo {
+  this: dcterms:created "2020-03-30T08:51:47.799+02:00"^^xsd:dateTime;
+    dcterms:creator orcid:0000-0002-1267-0234;
+    nt:wasCreatedFromTemplate <http://purl.org/np/RA3abHjDRJb6g1o50JNxxhUg94rJ3DhRCE1ZPsT7cr-L8> .
+  
+  sub:sig npx:hasAlgorithm "RSA";
+    npx:hasPublicKey "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlIhAJJ1snXMzy2XFObKsdfk6CEaMFe57S3rF65TPiiTMrlTcR02Y47WU9IXrZK75ABukPSL5FU+jTw5h9vNAInOGwAY+JMkvvnTzhFi5uaEYDNFXVfJ3FAP+5L58dxT3W+KSFgzIFZoHa6xluRIM17gW3wkFFkZfU9fxbXsLWJcmHPB7xHkwOXv0G0h68ADjRWp5Akq4VxTwGG4HgeW1pNCZDbN1op+ce97QSPAwE5Hq9MT22zLMN38QMf68PhokLfajveJkA2oMTtLFl8f1+JFfMHa/6dQbste5wdeksmN/H/Km24oVPDIjFNhhFCBtNdSlRM9QKMZF/OWszph28QIDAQAB";
+    npx:hasSignature "Ozj0k9nAcqcmVsK80x1NZhHNwoQCYlixjTQIuXhnN8rKE0bz8GY7C2RmDlGNWzCzjXrQtO6p1qVdwfxuJJszLrmIt6grAxJ7siow/oXMDaP0Ysb3M1Z0DSQerIlp2VCpQVUClCo82xgwCd+p61594gxq7zxFLJt0gWh8b+8TH2Gy39Tg3nDSkpz+NA8T1EA7zC1v6yNE9AxU1vuh3Rhva4mb1hiuSA1luakIimPBU99tHd1kVOjzHUT0xGFi+79ZZST1tN6UCD8oSDRfg7SshJGJBsEDzkYHPiMZBKl3fidI6X5J9u4pwt08rHAR1L+DYbIS4IUVxSAUg8EB+xF7ng==";
+    npx:hasSignatureTarget this:;
+    npx:signedBy orcid:0000-0000-0000-0000 .
+}
